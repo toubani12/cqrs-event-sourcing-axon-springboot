@@ -1,0 +1,29 @@
+services:
+  database:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: sdia
+      POSTGRES_USER: sdia
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["db:/var/lib/postgresql/data"]
+  axon:
+    image: axoniq/axonserver:latest
+    environment:
+      AXONIQ_AXONSERVER_STANDALONE: "true"
+    ports: ["127.0.0.1:8024:8024", "127.0.0.1:8124:8124"]
+    volumes:
+      - events:/axonserver/events
+      - data:/axonserver/data
+  pgadmin:
+    image: dpage/pgadmin4:9
+    profiles: ["admin"]
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-toubani12@example.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:-${POSTGRES_PASSWORD}}
+    ports: ["127.0.0.1:8090:80"]
+volumes:
+  db:
+  events:
+  data:
+

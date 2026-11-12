@@ -1,10 +1,14 @@
 package com.badhacker.demo;
 
 import java.math.BigDecimal;
+import org.axonframework.modelling.command.TargetAggregateIdentifier;
 
 public interface Ledger {
     enum State { CREATED, ACTIVATED, SUSPENDED, BLOCKED }
     enum Kind { CREDIT, DEBIT }
+    record Open(String id, BigDecimal initialBalance, String currency) {}
+    record Post(@TargetAggregateIdentifier String id, Kind kind, BigDecimal amount, String currency) {}
+    record Change(@TargetAggregateIdentifier String id, State status) {}
 
     record Opened(String id, BigDecimal initialBalance, String currency) {}
     record Activated(String id) {}
